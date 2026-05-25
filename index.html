@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Guitar Tuner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="tuner-container">
+        <h1>Professional Guitar Tuner</h1>
+        <div class="tuner-display">
+            <div class="note-display">
+                <span id="current-note">--</span>
+                <span id="current-octave"></span>
+            </div>
+            <div class="frequency-display">
+                <span id="current-frequency">-- Hz</span>
+            </div>
+            <div class="meter">
+                <div class="meter-center"></div>
+                <div class="meter-needle"></div>
+                <div class="meter-scale">
+                    <div class="marker" style="left: 10%">-50</div>
+                    <div class="marker" style="left: 30%">-25</div>
+                    <div class="marker" style="left: 50%">0</div>
+                    <div class="marker" style="left: 70%">+25</div>
+                    <div class="marker" style="left: 90%">+50</div>
+                </div>
+            </div>
+            <div class="accuracy-indicator">
+                <span id="accuracy-text">Not tuned</span>
+            </div>
+        </div>
+        <div class="string-selector">
+            <button class="string-btn" data-note="E" data-octave="2">Low E</button>
+            <button class="string-btn" data-note="A" data-octave="2">A</button>
+            <button class="string-btn" data-note="D" data-octave="3">D</button>
+            <button class="string-btn" data-note="G" data-octave="3">G</button>
+            <button class="string-btn" data-note="B" data-octave="3">B</button>
+            <button class="string-btn" data-note="E" data-octave="4">High E</button>
+        </div>
+        <div class="controls">
+            <button id="start-btn">Start Tuner</button>
+            <button id="stop-btn" disabled>Stop Tuner</button>
+            <div class="sensitivity-control">
+                <label for="sensitivity">Sensitivity:</label>
+                <input type="range" id="sensitivity" min="1" max="10" value="7">
+                <span id="sensitivity-value">7</span>
+            </div>
+            <div class="sound-controls">
+                <label for="sound-volume">Feedback Volume:</label>
+                <input type="range" id="sound-volume" min="0" max="1" step="0.1" value="0.7">
+                <span id="volume-value">70%</span>
+            </div>
+        </div>
+        <div class="instructions">
+            <p>1. Click "Start Tuner" and allow microphone access</p>
+            <p>2. Play a guitar string</p>
+            <p>3. The tuner will show how close you are to the target note</p>
+            <p>4. You'll hear a sound when perfectly tuned</p>
+        </div>
+    </div>
+
+    <!-- Tuning sounds -->
+    <audio id="perfect-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3" preload="auto"></audio>
+    <audio id="close-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-software-interface-start-2574.mp3" preload="auto"></audio>
+
+    <script src="tuner.js"></script>
+</body>
+</html>
